@@ -1,0 +1,24 @@
+# Known Issues
+> [!WARNING]  
+> These plugins have incompatibilities or overall breaks Graves/GravesX
+
+## PlayerNPC Plugin Integration/support
+### My player corpses aren't working correct as of 1.20+
+After some serious attempts to get PlayerNPC working again for 1.20+ versions of graves it currently seems that without PlayerNPC's updating their plugin there is no further support that can be given for the PlayerNPC integration of Graves. As soon as an update comes out for PlayerNPC's a new fix can be attempted. Either disable the integration and use one of the many other versions of grave creation or stay on an edition of Minecraft/PlayerNPC prior to 1.20
+
+## DeadlyDisaster Plugin integration/support
+### After a disaster my hologram is permanently stuck!
+The plugin DeadlyDisaster's current methods of handling entities destroys graves in a method that makes the hologram persistent. There is no work around. The developer of that plugin will need to implement an entity blacklist. If you end up with a busted hologram you will need to navigate to `spigot.yml` in your root directory and turning on ticking armor stands.
+
+# Mohist and other hybrid Forge/Fabric style server JARs
+## Graves is not working with "xyz" JAR.
+Server JARs that incorporate mods and plugins are no longer supported. At some point in 1.20 they became unstable and are a use at your own risk now. There are plenty of wonderful Graves mods on Curseforge out there and we suggest running one of those instead at this time. 
+> [!CAUTION]
+> Please keep in mind that the plugin is developed for Spigot/Paper, Anything beyond that is just a happy coincidence that it works.
+
+# Services with strict JAR requirements
+## I use Aternos (Or other services that restrict which JAR's I can use)
+As of now, GravesX is not available on Aternos and ETA is unknown as when trying to suggest the plugin, it returns as "This is not popular enough." which prevents players from using GravesX on Aternos.
+
+> [!IMPORTANT]  
+> Even though the original Graves source is on Aternos, there is no support given for Graves 4.9 as its running over 2 years old.
