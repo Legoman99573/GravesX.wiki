@@ -1,0 +1,53 @@
+# Frequently  Asked  Questions
+
+> [!IMPORTANT]
+> First and foremost; Make sure you're up to date as all this help is designed for the latest update!
+
+## Config Questions
+Make sure to check your config isn't missing anything. Config changes happen rather frequently.
+Your `root/plugins/Graves/config/` directory should look like this https://github.com/Legoman99573/GravesX/tree/fork/src/main/resources/config
+Your `grave.yml` should look like this https://github.com/Legoman99573/GravesX/tree/fork/src/main/resources/config/grave.yml
+If your configs don't match update your config files
+How to update your config file
+* Save and stop your server
+* Find your config file. `plugins/graves/config/`
+* Rename all the file to something like `old_config.yml`, `old_graves.yml`, etc
+* Start Server, A new set of config files will generate
+* Manually transfer any data from your old config files to the new configs
+
+## General Help
+###  Grave's isn't working, what do?
+* Graves will not be created for empty inventories.  
+* Please make sure Keepinventory game rule is turned off for your world, per world `/gamerule keepInventory false`.  
+* **EssentialsX Users** please make sure the player doesn't have `essentials.keepinv` or * permissions.  OP Players will have these permissions by default and wont make graves.
+
+## Broken Holograms 
+### I have a grave hologram that wont go away! 
+Currently the only way to remove bugged holograms is with this command 
+* For ALL loaded graves `/minecraft:kill @e[type=minecraft:armor_stand,tag=graveHologram]`
+* For ONE grave `/minecraft:kill @e[sort=nearest,limit=1,type=minecraft:armor_stand,tag=graveHologram]` - Stand as close as you can to the broken hologram.
+> [!TIP]
+> Some users have found that this issue would be resolved by enabling `armor-stands-tick` or `armor-stands.tick` in paper or other paper forks.
+
+## Placeholders
+### I'd like to change the messages! What are the Placeholders I can use?
+[Click Here](https://github.com/Legoman99573/GravesX/blob/fork/src/main/resources/data/text/placeholders.txt)
+
+### I use PAPI! Where can I find the PAPI Placeholders?
+[Click Here](https://github.com/Legoman99573/GravesX/blob/fork/src/main/resources/data/text/placeholderapi.txt)
+
+## java.lang.NullPointerException
+### I get a console error that has "java.lang.NullPointerException"
+This usually happens when you manually edit a YML file and break it. Try putting your YML text into https://yaml-online-parser.appspot.com/ to make sure it isn't broken. If it is broken it will tell you what area of the code it is broken at and hopefully help you fix it.
+> [!TIP]
+> Using tab instead of spaces can also cause this issue as tabs are not considered valid in YML format.
+
+## How to debug...
+### I've tried everything and graves aren't spawning!
+Set Debug mode to `2` by either editing `config.yml` or running the command `/graves debug 2` and watch console for error output when players die. Bring your errors to ⁠graves and someone might help you when they have the time.
+```yaml
+   debug:
+     admin:
+       ...
+     level: 2
+```
