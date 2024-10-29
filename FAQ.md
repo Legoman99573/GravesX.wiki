@@ -51,3 +51,10 @@ Set Debug mode to `2` by either editing `config.yml` or running the command `/gr
        ...
      level: 2
 ```
+
+## Plugin Fails to Run or Encounters Bugs on Production Server
+### Recommended Java Provider
+For optimal performance and compatibility, we recommend using Java from either [Temurin (Adoptium)](https://adoptium.net/installation/) or [Oracle](https://www.java.com/en/download/).
+
+### Choosing a Server Software: Spigot, Paper, Pufferfish, or Purpur
+Unless your setup requires Pufferfish or Purpur for specific plugins or features, we advise using Paper or Spigot. Paper offers reliable performance improvements without compromising plugin stability, whereas some modifications in Pufferfish and Purpur can potentially introduce issues with this plugin.
