@@ -19,3 +19,7 @@ Server JARs that incorporate mods and plugins are no longer supported. At some p
 # Services with strict JAR requirements
 ## I use Aternos (Or other services that restrict which JAR's I can use)
 [GravesX](https://aternos.org/addons/a/spigot/118271) is available on Aternos, which is free to use. Keep note that we recommend using an external database to save graves data if you planned to use as a production environment. Since files can't be uploaded to aternos and the SQLite Database or H2 database gets corrupted, you will have to delete the data folder and start fresh. This isn't an issue for friends only server as likely the server won't be used that often.
+
+# ItemsAdder
+## All I see is a floating stone block above a grave?
+If writing is enabled in config, everything will be written to the ItemAdder folder. You will need to run `/iazip` and then follow your [hosting method](https://itemsadder.devs.beer/plugin-usage/resourcepack-hosting) to apply them.
