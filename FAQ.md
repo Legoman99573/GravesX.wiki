@@ -58,3 +58,12 @@ For optimal performance and compatibility, we recommend using Java from either [
 
 ### Choosing a Server Software: Spigot, Paper, Pufferfish, or Purpur
 Unless your setup requires Pufferfish or Purpur for specific plugins or features, we advise using Paper or Spigot. Paper offers reliable performance improvements without compromising plugin stability, whereas some modifications in Pufferfish and Purpur can potentially introduce issues with this plugin.
+
+## Plugin doesn't work on 1.x.x version of Spigot/PaperMC?
+### Does the plugin work on the latest version of Minecraft Release?
+[Try It and See](https://tryitands.ee/) if it works.
+
+Causes for the update to fail:
+* Outdated Dependencies that do not work on the latest versions (like WorldGuard and WorldEdit)
+* If GravesX works on a normal install and then doesn't work when adding dependencies? **Disable Integrations in config.yml until an update is released**
+* If it still fails, then open a bug report in the [Issues](https://github.com/Legoman99573/GravesX/issues/new?assignees=Legoman99573&labels=bug&projects=&template=bug_report.yml&title=%5BBug%5D+) tab on GitHub.
