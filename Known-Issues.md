@@ -2,6 +2,10 @@
 > [!WARNING]  
 > These plugins have incompatibilities or overall breaks Graves/GravesX
 
+## Graves 4.9 by Ranull
+### java.lang.NoSuchMethodError: 'java.lang.String com.mojang.authlib.properties.Property.getValue()'
+Graves 4.9 stopped working as of 1.20.4 when authlib removed old deprecated methods. The only solution is to run GravesX or other forks that patch this issue. Graves by Ranull was last updated August 15, 2022.
+
 ## PlayerNPC Plugin Integration/support
 ### My player corpses aren't working correct as of 1.20+
 After some serious attempts to get PlayerNPC working again for 1.20+ versions of graves it currently seems that without PlayerNPC's updating their plugin there is no further support that can be given for the PlayerNPC integration of Graves. As soon as an update comes out for PlayerNPC's a new fix can be attempted. Either disable the integration and use one of the many other versions of grave creation or stay on an edition of Minecraft/PlayerNPC prior to 1.20
