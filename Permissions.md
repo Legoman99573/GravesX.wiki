@@ -96,14 +96,6 @@
 - **Default**: op
 - **Description**: Give a grave token
 
-### `graves.graveyard`
-- **Default**: true
-- **Description**: Graveyard menu
-
-### `graves.graveyardadmin`
-- **Default**: op
-- **Description**: Graveyard creation/removal command
-
 ### `graves.reload`
 - **Default**: op
 - **Description**: Reload Graves
