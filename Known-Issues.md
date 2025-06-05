@@ -31,3 +31,7 @@ If writing is enabled in config, everything will be written to the ItemAdder fol
 # Database Generation
 ## I get errors in my console when setting up a database through H2 and SQLite.
 Though we tried mitigating this, it's a given that errors will generate, but rest assured that it should be set up no problem. If the errors still occurs after a restart, then check your drive to make sure it's able to read/write properly. If it still occurs, switch to another database provider located in config.yml.
+
+# Plugin Conflicts
+## AdvancedEnchantments
+Items like Soulbound can cause dupe bugs. To eliminate this, you will need to use lore-contains and include the SoulBound name in it. If you translate this, you will need to set to that translation.
