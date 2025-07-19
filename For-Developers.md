@@ -26,4 +26,4 @@ implementation("com.ranull:GravesX:4.9.x.x-api")
 ```
 
 # Javadocs
-Javadocs are located [here](https://docs.gravesx.pro/index.html).
+Javadocs are located [here](https://javadocs.gravesx.pro/index.html).
