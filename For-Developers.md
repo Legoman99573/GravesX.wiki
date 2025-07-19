@@ -11,7 +11,7 @@
 <dependency>
   <groupId>com.ranull</groupId>
   <artifactId>GravesX</artifactId>
-  <version>4.9.4.1-api</version>
+  <version>4.9.x.x-api</version>
 </dependency>
 ```
 
@@ -22,8 +22,8 @@ maven {
     url = uri("https://repo.cwhead.dev/repository/maven-public/")
 }
 
-implementation("com.ranull:GravesX:4.9.4.1-api")
+implementation("com.ranull:GravesX:4.9.x.x-api")
 ```
 
 # Javadocs
-Javadocs are located [here](https://gravesx.cwhead.dev/index.html).
+Javadocs are located [here](https://docs.gravesx.pro/index.html).
