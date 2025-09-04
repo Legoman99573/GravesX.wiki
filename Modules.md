@@ -1,0 +1,151 @@
+## Main class
+Main class for your module
+```java
+package dev.cwhead.GravesX.modules.example;
+
+import dev.cwhead.GravesX.module.GravesXModule;
+import dev.cwhead.GravesX.module.ModuleContext;
+
+public final class ExampleModule implements GravesXModule {
+    private ModuleContext ctx;
+
+    @Override
+    public void onModuleLoad(ModuleContext ctx) {
+        this.ctx = ctx;
+
+        // Will pull any yaml files that would be in resources into "/plugins/GravesX/modules/<module-name>" where <module-name> will be the name of your module.
+        ctx.saveDefaultConfig();
+
+        // perform tasks on module load
+    }
+
+    @Override
+    public void onModuleEnable(ModuleContext ctx) {
+        this.ctx = ctx;
+
+        if (!ctx.getConfig().getBoolean("enabled", true)) return;
+
+        ctx.registerListener(new ExampleJoinListener(ctx));
+        // Handle loading the module
+    }
+
+    @Override
+    public void onModuleDisable(ModuleContext ctx) {
+        // ModuleContext auto-cleans listeners/services
+        // You can handle your own disable tasks
+    }
+
+    // Any other code you want to add
+}
+```
+
+## Making a Module Command:
+You do not have to register this command in your main class as it will be loaded in module.yml
+```java
+package dev.cwhead.GravesX.modules.example.command;
+
+import dev.cwhead.GravesX.module.ModuleContext;
+import dev.cwhead.GravesX.module.command.GravesXModuleCommand;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+
+public final class GxCommand implements GravesXModuleCommand {
+    private final ModuleContext ctx;
+
+    public GxCommand(ModuleContext ctx) {
+        this.ctx = ctx;
+    }
+
+    @Override 
+    public String getName() { 
+        return "example";
+    }
+
+    @Override 
+    public String getDescription() {
+        return "describes what your module does."; 
+    }
+
+    @Override 
+    public String getUsage() {
+        return "/example <args>"; 
+    }
+
+    @Override public String getPermission() { 
+        return "graves.example.permission"; 
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        // Handle like you would with making a command
+        return true;
+    }
+}
+```
+
+## Making a Module Command Tab Completer:
+
+```java
+package dev.cwhead.GravesX.modules.example.command;
+
+import dev.cwhead.GravesX.module.ModuleContext;
+import dev.cwhead.GravesX.module.command.GravesXModuleTabCompleter;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+
+import java.util.Collections;
+import java.util.List;
+
+public final class GxTab implements GravesXModuleTabCompleter {
+    
+    public GxTab() {}
+
+    public GxTab(ModuleContext ctx) {
+        this.ctx = ctx;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        // Handle like you would with TabCompleter
+        return Collections.emptyList();
+    }
+}
+```
+
+## Creating your module.yml
+```yaml
+# Name of the module
+name: Example
+# Main Class for your Module
+main: dev.cwhead.GravesX.modules.example.ExampleModule
+# Module Version
+version: 1.0.0
+
+# Handle Permissions
+permissions:
+  # Permission Node
+  graves.example.permission:
+    # Permission Description
+    description: "Allows use of example action"
+    # Should players have it by default [true, false, op, non-op]
+    default: true
+
+# Handle Commands
+commands:
+  # Name of the command
+  example:
+    # Description for the command
+    description: "Runs example command"
+    # Usage
+    usage: "/example [arg]"
+    # Permission used (optional)
+    permission: "graves.example.command"
+    # Aliases
+    aliases: ["ex"]
+    # Executor that will be handled by GravesX
+    executor: dev.cwhead.GravesX.modules.example.command.GxCommand
+    # Tab Completer that will be handled by GravesX
+    tab-completer: dev.cwhead.GravesX.modules.example.command.GxTab
+```
+## Can you use bukkit code and other plugins library code?
+Yes you can. Once you finish, you will need to compile the plugin and put in ``/plugins/GravesX/modules`` and it will load the module that way. Any configurations will show up in ``/plugins/GravesX/modules/<module-name>``
