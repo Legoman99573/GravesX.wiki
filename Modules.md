@@ -121,6 +121,37 @@ main: dev.cwhead.GravesX.modules.example.ExampleModule
 # Module Version
 version: 1.0.0
 
+# List Author(s) (optional)
+authors:
+    - Joe
+
+# Website (Can be for plugin page, support, etc.)
+website: https://website.ext/
+
+# Plugins that are required or else the module will not load
+pluginDepends:
+    - RequiredPlugin
+
+# Plugin Soft Dependency. This will allow the module to load even if the plugin isn't enabled or installed
+pluginSoftDepends:
+    - SoftDepPlugin
+
+# Plugin Load Before. This will allow this module to load before any plugin defined. This is not recommended as it could have undesired effects
+pluginLoadBefore: 
+    - SomeOtherPlugin
+
+# Modules that are required or else the module will not load
+moduleDepends:
+    - RequiredModule
+
+# Module Soft Dependency. This will allow the module to load even if the module isn't enabled or installed
+moduleSoftDepend:
+    - SoftDepModule
+
+# Module Load Before. This will allow this module to load before any module defined.
+moduleLoadBefore:
+    - SomeOtherModule
+
 # Handle Permissions
 permissions:
   # Permission Node
