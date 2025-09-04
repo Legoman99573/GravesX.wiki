@@ -127,7 +127,7 @@ permissions:
   graves.example.permission:
     # Permission Description
     description: "Allows use of example action"
-    # Should players have it by default [true, false, op, non-op]
+    # Should players have it by default [true, false, op, not op]
     default: true
 
 # Handle Commands
