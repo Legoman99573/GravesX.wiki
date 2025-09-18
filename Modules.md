@@ -6,7 +6,7 @@ package dev.cwhead.GravesX.modules.example;
 import dev.cwhead.GravesX.module.GravesXModule;
 import dev.cwhead.GravesX.module.ModuleContext;
 
-public final class ExampleModule implements GravesXModule {
+public final class ExampleModule extends GravesXModule {
     private ModuleContext ctx;
 
     @Override
