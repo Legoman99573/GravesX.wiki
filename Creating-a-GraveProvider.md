@@ -7,21 +7,23 @@ import dev.cwhead.GravesX.module.GravesXModule;
 import dev.cwhead.GravesX.module.ModuleContext;
 
 public final class ExampleModule extends GravesXModule {
+    private ModuleContext ctx;
     private GraveProvider provider;
 
     @Override 
     public void onModuleLoad(ModuleContext ctx) {
+        this.ctx = ctx;
         provider = new ExampleGraveProvider();
     }
 
     @Override 
     public void onModuleEnable() {
-        ctx().registerService(GraveProvider.class, provider);
+        ctx.registerService(GraveProvider.class, provider);
     }
 
     @Override 
     public void onModuleDisable() {
-        ctx().unregisterService(GraveProvider.class, provider);
+        ctx.unregisterService(GraveProvider.class, provider);
     }
 }
 ```
