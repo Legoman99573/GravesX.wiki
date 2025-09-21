@@ -7,6 +7,7 @@ import dev.cwhead.GravesX.module.GravesXModule;
 import dev.cwhead.GravesX.module.ModuleContext;
 
 public final class ExampleModule extends GravesXModule {
+
     private ModuleContext ctx;
     private GraveProvider provider;
 
@@ -38,6 +39,7 @@ import dev.cwhead.GravesX.api.provider.GraveProvider;
 import org.bukkit.Location;
 
 public final class ExampleGraveProvider implements GraveProvider {
+
     @Override 
     public String id() {
         return "example:demo";
@@ -49,25 +51,30 @@ public final class ExampleGraveProvider implements GraveProvider {
         return 0;
     }
 
-    @Override public void place(Location location, Grave grave) {
+    @Override 
+    public void place(Location location, Grave grave) {
         // Handle grave placement
     }
 
-    @Override public void remove(Grave grave) {
+    @Override 
+    public void remove(Grave grave) {
         // Handle grave removal
     }
 
-    @Override public boolean isPlaced(Grave grave) {
+    @Override 
+    public boolean isPlaced(Grave grave) {
         // Handle to see if the grave is placed at that location
         return false;
     }
 
-    @Override public boolean supports(EntityData data) {
+    @Override 
+    public boolean supports(EntityData data) {
         // Check if there is supports
         return false;
     }
 
-    @Override public boolean removeEntityData(EntityData data) {
+    @Override 
+    public boolean removeEntityData(EntityData data) {
         // Handles Removing Entity Data (if provided)
         return false;
     }
