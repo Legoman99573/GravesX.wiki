@@ -120,6 +120,8 @@ name: Example
 main: dev.cwhead.GravesX.modules.example.ExampleModule
 # Module Version
 version: 1.0.0
+# Module Description
+description: "Description for my module"
 
 # List Author(s) (optional)
 authors:
