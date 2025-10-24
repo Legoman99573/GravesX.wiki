@@ -8,6 +8,9 @@ import dev.cwhead.GravesX.module.ModuleContext;
 
 public final class ExampleModule extends GravesXModule {
     private ModuleContext ctx;
+    
+    // Only if you register a GraveProvider
+    // private ExampleGraveProvider provider;
 
     @Override
     public void onModuleLoad(ModuleContext ctx) {
@@ -26,6 +29,11 @@ public final class ExampleModule extends GravesXModule {
         if (!ctx.getConfig().getBoolean("enabled", true)) return;
 
         ctx.registerListener(new ExampleJoinListener(ctx));
+
+        // For use if you register a GraveProvider
+        // provider = new ExampleGraveProvider(ctx);
+        // ctx.registerService(GraveProvider.class, provider, ServicePriority.Normal);
+        
         // Handle loading the module
     }
 
@@ -180,5 +188,64 @@ commands:
     # Tab Completer that will be handled by GravesX
     tab-completer: dev.cwhead.GravesX.modules.example.command.GxTab
 ```
+
+## Making a Grave Provider:
+```java
+dev.cwhead.GravesX.modules.example.examplegraveprovider;
+
+import com.ranull.graves.data.EntityData;
+import com.ranull.graves.type.Grave;
+import dev.cwhead.GravesX.api.provider.GraveProvider;
+import dev.cwhead.GravesX.module.ModuleContext;
+import org.bukkit.Location;
+
+public class ExampleGraveProvider implements GraveProvider {
+    
+    private final ModuleContext ctx;
+
+    ExampleGraveProvider(ModuleContext ctx) {
+        this.ctx = ctx;
+    }
+
+    @Override
+    public String id() {
+        return "example:provider";
+    }
+
+    @Override
+    public int order() {
+        return 0;
+    }
+
+    @Override
+    public void place(Location location, Grave grave) throws Exception {
+        // Place custom objects/entities for this grave
+    }
+
+    @Override
+    public void remove(Grave grave) throws Exception {
+        // Remove custom objects/entities for this grave
+    }
+
+    @Override
+    public boolean isPlaced(Grave grave) {
+        // Add your own detection to see if a grave is placed
+        return true;
+    }
+
+    @Override
+    public boolean supports(EntityData data) {
+        // Return true if this provider recognizes the given EntityData
+        return false;
+    }
+
+    @Override
+    public boolean removeEntityData(EntityData data) throws Exception {
+        // Remove specific custom entity data if supported
+        return false;
+    }
+}
+```
+
 ## Can you use bukkit code and other plugins library code?
 Yes you can. Once you finish, you will need to compile the plugin and put in ``/plugins/GravesX/modules`` and it will load the module that way. Any configurations will show up in ``/plugins/GravesX/modules/<module-name>``
