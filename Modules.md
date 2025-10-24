@@ -191,7 +191,7 @@ commands:
 
 ## Making a Grave Provider:
 ```java
-dev.cwhead.GravesX.modules.example.examplegraveprovider;
+package dev.cwhead.GravesX.modules.example.examplegraveprovider;
 
 import com.ranull.graves.data.EntityData;
 import com.ranull.graves.type.Grave;
