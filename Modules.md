@@ -130,6 +130,8 @@ main: dev.cwhead.GravesX.modules.example.ExampleModule
 version: 1.0.0
 # Module Description
 description: "Description for my module"
+# Determines module loads on Folia. This by default is false. Only really need to add this to modules that support Folia. This acts as a failsafe.
+supportsFolia: true
 
 # List Author(s) (optional)
 authors:
