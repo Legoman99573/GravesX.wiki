@@ -35,3 +35,6 @@ Though we tried mitigating this, it's a given that errors will generate, but res
 # Plugin Conflicts
 ## AdvancedEnchantments
 Items like Soulbound can cause dupe bugs. To eliminate this, you will need to use lore-contains and include the SoulBound name in it. If you translate this, you will need to set to that translation.
+
+## ClearLag++
+This plugin will clear out inventory before a grave is created. They recommend using their paid plugin instead. If you need to optimize your server, check out https://github.com/YouHaveTrouble/minecraft-optimization on best practices.
