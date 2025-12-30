@@ -130,8 +130,23 @@ main: dev.cwhead.GravesX.modules.example.ExampleModule
 version: 1.0.0
 # Module Description
 description: "Description for my module"
+# Determines how the module loads. Valid options (STARTUP|POSTWORLD|COMPLETED). If not set, will be COMPLETED.
+load: POSTWORLD
 # Determines module loads on Folia. This by default is false. Only really need to add this to modules that support Folia. This acts as a failsafe.
 supportsFolia: true
+
+libraries:
+  # Simple coordinate (defaults apply)
+  - com.squareup.okhttp3:okhttp:4.9.0
+
+  # Full configuration example
+  - coordinates: old.loc.library:library:1.0.0
+    relocateFrom: "old.loc.library"
+    relocateTo: "new.loc.library"
+    isIsolated: false # Recommended to keep this false unless you know what you are doing
+    useTransitive: false
+    repo: "https://repo1.maven.org/maven2"
+    id: "example-lib"
 
 # List Author(s) (optional)
 authors:
