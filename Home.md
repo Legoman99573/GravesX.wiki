@@ -9,4 +9,4 @@ Supported Platforms:
 
 Not Supported Platforms:
 - Any Hybrid fuckery (Mohist is a good indication of one)
-- Any fork that bundles every fucking patch from every fork and shoved into one
+- Any fork that bundles every patch from every fork and shoved into one
