@@ -24,8 +24,8 @@ How to update your config file
 ## Broken Holograms 
 ### I have a grave hologram that wont go away! 
 Currently the only way to remove bugged holograms is with this command 
-* For ALL loaded graves `/minecraft:kill @e[type=minecraft:armor_stand,tag=graveHologram]`
-* For ONE grave `/minecraft:kill @e[sort=nearest,limit=1,type=minecraft:armor_stand,tag=graveHologram]` - Stand as close as you can to the broken hologram.
+* For ALL loaded graves `/minecraft:kill @e[type=minecraft:armor_stand,tag=graveHologram]` or `/minecraft:kill @e[type=minecraft:text_display,tag=graveHologram]`
+* For ONE grave `/minecraft:kill @e[sort=nearest,limit=1,type=minecraft:armor_stand,tag=graveHologram]` or `/minecraft:kill @e[sort=nearest,limit=1,type=minecraft:text_display,tag=graveHologram]` - Stand as close as you can to the broken hologram.
 > [!TIP]
 > Some users have found that this issue would be resolved by enabling `armor-stands-tick` or `armor-stands.tick` in paper or other paper forks.
 
